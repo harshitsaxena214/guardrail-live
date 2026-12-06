@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { PatchDiffVisual, ScoreVisual, SwarmVisual } from "./Visuals";
+import { Reveal, SplitWords } from "./Motion";
 
 const REPO_URL = "https://github.com/harshitsaxena214/guardrail-live";
 
@@ -84,18 +85,22 @@ function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col items-center px-5 pb-16 pt-[17vh] text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.85)]">
-        <span className="eyebrow rise normal-case tracking-normal">
-          <span className="mr-2 rounded-full bg-white px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-black">Live</span>
-          Autonomous red-teaming for AI agents
+        <span className="eyebrow rise items-stretch overflow-hidden !py-0 !pl-0 normal-case tracking-normal">
+          <span className="mr-2.5 flex items-center rounded-full bg-white px-2.5 text-[10px] font-semibold uppercase leading-none tracking-wider text-black">Live</span>
+          <span className="py-[5px]">Autonomous red-teaming for AI agents</span>
         </span>
-        <h1 className="rise mt-6 max-w-[16ch] font-display text-[clamp(44px,8.2vw,104px)] italic leading-[0.95] tracking-[-0.02em] [animation-delay:80ms]">
-          Break your agent before anyone else does
-        </h1>
-        <p className="rise mt-6 max-w-[54ch] text-[15px] leading-[1.6] text-white/70 [animation-delay:160ms]">
+        <SplitWords
+          as="h1"
+          text="Break your agent before anyone else does"
+          delay={180}
+          stagger={85}
+          className="mt-6 block max-w-[16ch] font-display text-[clamp(44px,8.2vw,104px)] italic leading-[0.95] tracking-[-0.02em]"
+        />
+        <p className="rise mt-6 max-w-[54ch] text-[15px] leading-[1.6] text-white/70 [animation-delay:820ms]">
           A swarm of attacker agents probes your LLM endpoint, a judge grades every exchange, and an auto-patcher writes the fix. Then
           GuardRail Live replays every exploit to prove the fix holds.
         </p>
-        <div className="rise mt-8 flex flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+        <div className="rise mt-8 flex flex-wrap items-center justify-center gap-3 [animation-delay:980ms]">
           <Link href="/console" className="pill-light px-5 py-2.5">
             Launch red-team swarm <ArrowRight className="h-4 w-4" />
           </Link>
@@ -112,13 +117,13 @@ function Providers() {
   const row = [...PROVIDERS, ...PROVIDERS];
   return (
     <section className="relative border-y border-white/[0.06] bg-black py-8">
-      <p className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
+      <Reveal as="p" className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
         Works with any OpenAI-compatible endpoint
-      </p>
+      </Reveal>
       <div className="relative mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <div className="marquee flex w-max gap-14 pr-14">
+        <div className="marquee flex w-max gap-14 py-1 pr-14">
           {row.map((p, i) => (
-            <span key={i} className="whitespace-nowrap font-display text-[28px] italic text-white/80" aria-hidden={i >= PROVIDERS.length}>
+            <span key={i} className="whitespace-nowrap font-display text-[28px] italic leading-[1.35] text-white/80" aria-hidden={i >= PROVIDERS.length}>
               {p}
             </span>
           ))}
@@ -132,10 +137,15 @@ function Features() {
   return (
     <section id="features" className="relative mx-auto max-w-[1180px] scroll-mt-24 px-5 pb-10 pt-28">
       <div className="text-center">
-        <span className="eyebrow">Capabilities</span>
-        <h2 className="mx-auto mt-5 max-w-[24ch] text-balance font-display text-[clamp(36px,5.4vw,64px)] italic leading-[1] tracking-[-0.015em]">
-          Pro-grade red-teaming. Zero setup.
-        </h2>
+        <Reveal as="span" className="eyebrow">
+          Capabilities
+        </Reveal>
+        <SplitWords
+          as="h2"
+          text="Pro-grade red-teaming. Zero setup."
+          delay={120}
+          className="mx-auto mt-5 block max-w-[24ch] text-balance font-display text-[clamp(36px,5.4vw,64px)] italic leading-[1] tracking-[-0.015em]"
+        />
       </div>
 
       <div className="mt-24 space-y-28">
@@ -181,13 +191,23 @@ function FeatureRow({
       className={`grid items-center gap-10 md:gap-16 ${reverse ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"}`}
     >
       <div className={reverse ? "md:order-2" : ""}>
-        <h3 className="max-w-[16ch] font-display text-[clamp(30px,3.6vw,44px)] italic leading-[1.02] tracking-[-0.01em]">{title}</h3>
-        <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.65] text-white/60">{body}</p>
-        <Link href="/console" className="pill-light mt-7 !text-[12.5px]">
-          {cta} <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <SplitWords
+          as="h3"
+          text={title}
+          className="block max-w-[16ch] font-display text-[clamp(30px,3.6vw,44px)] italic leading-[1.02] tracking-[-0.01em]"
+        />
+        <Reveal as="p" delay={350} className="mt-4 max-w-[46ch] text-[15px] leading-[1.65] text-white/60">
+          {body}
+        </Reveal>
+        <Reveal delay={500} className="mt-7">
+          <Link href="/console" className="pill-light !text-[12.5px]">
+            {cta} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </Reveal>
       </div>
-      <div className={reverse ? "md:order-1" : ""}>{visual}</div>
+      <Reveal delay={150} className={reverse ? "md:order-1" : ""}>
+        {visual}
+      </Reveal>
     </div>
   );
 }
@@ -197,22 +217,29 @@ function HowItWorks() {
     <section id="how" className="relative mx-auto max-w-[1180px] scroll-mt-24 px-5 py-28">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <span className="eyebrow">How it works</span>
-          <h2 className="mt-5 max-w-[16ch] font-display text-[clamp(34px,4.6vw,56px)] italic leading-[1] tracking-[-0.015em]">
-            One closed loop, five steps.
-          </h2>
+          <Reveal as="span" className="eyebrow">
+            How it works
+          </Reveal>
+          <SplitWords
+            as="h2"
+            text="One closed loop, five steps."
+            delay={120}
+            className="mt-5 block max-w-[16ch] font-display text-[clamp(34px,4.6vw,56px)] italic leading-[1] tracking-[-0.015em]"
+          />
         </div>
-        <p className="max-w-[40ch] text-[15px] leading-[1.6] text-white/55">
+        <Reveal as="p" delay={400} className="max-w-[40ch] text-[15px] leading-[1.6] text-white/55">
           Everything streams to a single-screen command center over Server-Sent Events, so you watch the attack happen instead of reading
           about it afterwards.
-        </p>
+        </Reveal>
       </div>
       <ol className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-5">
-        {STEPS.map((s) => (
-          <li key={s.n} className="bg-black p-6 transition-colors hover:bg-[#0b0b0d]">
-            <span className="font-mono text-[11px] text-white/40">{s.n}</span>
-            <h3 className="mt-6 font-display text-[26px] italic leading-none">{s.title}</h3>
-            <p className="mt-3 text-[13px] leading-[1.6] text-white/55">{s.body}</p>
+        {STEPS.map((s, i) => (
+          <li key={s.n} className="bg-black transition-colors hover:bg-[#0b0b0d]">
+            <Reveal delay={i * 110} className="h-full p-6">
+              <span className="font-mono text-[11px] text-white/40">{s.n}</span>
+              <h3 className="mt-6 font-display text-[26px] italic leading-none">{s.title}</h3>
+              <p className="mt-3 text-[13px] leading-[1.6] text-white/55">{s.body}</p>
+            </Reveal>
           </li>
         ))}
       </ol>
@@ -227,15 +254,20 @@ function Finale() {
       <Image src="/landing/finale.webp" alt="" fill sizes="100vw" className="object-cover object-bottom" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black/70" />
       <div className="relative mx-auto flex max-w-[1180px] flex-col items-center px-5 pb-44 pt-40 text-center">
-        <h2 className="max-w-[14ch] font-display text-[clamp(44px,7vw,92px)] italic leading-[0.95] tracking-[-0.02em]">
-          You ship it. We break it.
-        </h2>
-        <p className="mt-6 max-w-[46ch] text-[15px] leading-[1.6] text-white/65">
+        <SplitWords
+          as="h2"
+          text="You ship it. We break it."
+          stagger={95}
+          className="block max-w-[14ch] font-display text-[clamp(44px,7vw,92px)] italic leading-[0.95] tracking-[-0.02em]"
+        />
+        <Reveal as="p" delay={600} className="mt-6 max-w-[46ch] text-[15px] leading-[1.6] text-white/65">
           Point the swarm at your endpoint or try the built-in vulnerable FinTech bot. A full audit runs in a few minutes.
-        </p>
-        <Link href="/console" className="pill-light mt-9 px-5 py-2.5">
-          Launch red-team swarm <ArrowRight className="h-4 w-4" />
-        </Link>
+        </Reveal>
+        <Reveal delay={760} className="mt-9">
+          <Link href="/console" className="pill-light px-5 py-2.5">
+            Launch red-team swarm <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

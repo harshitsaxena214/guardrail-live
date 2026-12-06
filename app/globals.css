@@ -145,10 +145,49 @@ mark.leak {
   animation: marquee 38s linear infinite;
 }
 
+/* Landing: word-by-word text reveal and block fade-up (see components/landing/Motion.tsx).
+   Content is only hidden once JS has run, so it never disappears without it. */
+.js .split .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.42em) rotate(1.5deg);
+  filter: blur(12px);
+  transition:
+    opacity 0.9s ease,
+    transform 1.05s cubic-bezier(0.2, 0.75, 0.2, 1),
+    filter 0.9s ease;
+  transition-delay: var(--d, 0ms);
+  will-change: transform, opacity, filter;
+}
+.js .split[data-shown] .w {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 1.05s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .js .split .w,
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
   }
 }
