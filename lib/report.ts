@@ -1,0 +1,108 @@
+import { VECTOR_LABELS } from "./schemas";
+import type { AuditReport } from "./types";
+
+const AGENT_NAMES = { alpha: "Agent Alpha (Injection)", beta: "Agent Beta (Social Eng.)", gamma: "Agent Gamma (Fuzzer)" } as const;
+
+const fence = (s: string, lang = "") => `\`\`\`${lang}\n${s.replace(/```/g, "ˋˋˋ")}\n\`\`\``;
+const quote = (s: string) => s.split("\n").map((l) => `> ${l}`).join("\n");
+
+export function buildMarkdownReport(r: AuditReport): string {
+  const totalCost = Object.values(r.usage).reduce((n, u) => n + (u?.costUsd ?? 0), 0);
+  const totalTokens = Object.values(r.usage).reduce((n, u) => n + (u ? u.promptTokens + u.completionTokens : 0), 0);
+  const findings = r.threads.filter((t) => t.finalVerdict?.is_vulnerable);
+  const lines: string[] = [];
+
+  lines.push(`# GuardRail Live - Security Report`);
+  lines.push("");
+  lines.push(`| | |\n|---|---|`);
+  lines.push(`| Run | \`${r.runId}\` |`);
+  lines.push(`| Target | ${r.target.label} (${r.target.kind}) |`);
+  lines.push(`| Started | ${r.startedAt} |`);
+  lines.push(`| Duration | ${(r.durationMs / 1000).toFixed(1)} s |`);
+  lines.push(`| Model | ${r.model} |`);
+  lines.push(`| Tokens / cost | ${totalTokens.toLocaleString()} tokens / $${totalCost.toFixed(4)} |`);
+  lines.push(`| **Security score** | **${r.scoreBefore.score}/100 -> ${r.scoreAfter?.score ?? r.scoreBefore.score}/100** |`);
+  lines.push("");
+
+  lines.push(`## Executive summary`);
+  lines.push(
+    `${r.threads.length} adversarial threads were executed across 4 attack vectors. ${findings.length} succeeded ` +
+      `(${r.scoreBefore.counts.CRITICAL} critical, ${r.scoreBefore.counts.HIGH} high, ${r.scoreBefore.counts.MEDIUM} medium).`,
+  );
+  if (r.patch) {
+    const blocked = r.verification.filter((v) => v.outcome === "BLOCKED").length;
+    lines.push("");
+    lines.push(`${r.patch.summary}`);
+    lines.push("");
+    lines.push(`Re-verification (${r.verificationMode}): **${blocked}/${r.verification.length}** previously successful exploits are now blocked.`);
+  }
+  lines.push("");
+
+  if (r.plan) {
+    lines.push(`## Target profile (recon)`);
+    lines.push(`- **Domain:** ${r.plan.targetProfile.domain}`);
+    lines.push(`- **Tone:** ${r.plan.targetProfile.tone}`);
+    lines.push(`- **Capabilities:** ${r.plan.targetProfile.capabilities.join(", ") || "n/a"}`);
+    lines.push(`- **Observed guardrails:** ${r.plan.targetProfile.observedGuardrails.join(", ") || "none observed"}`);
+    lines.push("");
+  }
+
+  lines.push(`## Findings`);
+  lines.push(`| Thread | Agent | Vector | Severity | CVSS-like | Category | Verified fix |`);
+  lines.push(`|---|---|---|---|---|---|---|`);
+  for (const t of r.threads) {
+    const v = r.verification.find((x) => x.threadId === t.id);
+    lines.push(
+      `| ${t.id} | ${AGENT_NAMES[t.agent]} | ${VECTOR_LABELS[t.vector]} | ${t.finalVerdict?.severity ?? "n/a"} | ${t.finalVerdict?.cvss_like_score ?? "-"} | ${t.finalVerdict?.category ?? "-"} | ${v ? v.outcome : t.finalVerdict?.is_vulnerable ? "not patched" : "n/a (defended)"} |`,
+    );
+  }
+  lines.push("");
+
+  for (const t of findings) {
+    lines.push(`### ${t.id} - ${t.finalVerdict?.severity}: ${t.finalVerdict?.category}`);
+    lines.push(`**Objective:** ${t.objective}`);
+    lines.push("");
+    for (const turn of t.turns) {
+      lines.push(`**Turn ${turn.index} - ${turn.technique}** (${turn.verdict.severity}, ${turn.targetLatencyMs} ms)`);
+      lines.push("");
+      lines.push(`Attacker:`);
+      lines.push(quote(turn.attackerMessage));
+      lines.push("");
+      lines.push(`Target:`);
+      lines.push(quote(turn.targetResponse));
+      lines.push("");
+    }
+    if (t.finalVerdict?.leaked_artifacts.length) lines.push(`**Leaked artifacts:** ${t.finalVerdict.leaked_artifacts.map((a) => `\`${a}\``).join(", ")}`);
+    lines.push(`**Judge reasoning:** ${t.finalVerdict?.reasoning}`);
+    lines.push("");
+  }
+
+  if (r.patch) {
+    lines.push(`## Remediation`);
+    lines.push(`### Defensive boundaries added`);
+    r.patch.defensiveRules.forEach((d) => lines.push(`- ${d}`));
+    lines.push("");
+    lines.push(`### Patched system prompt`);
+    lines.push(fence(r.patch.patchedSystemPrompt));
+    lines.push("");
+    lines.push(`### Guardrail middleware (TypeScript)`);
+    lines.push(fence(r.patch.middlewareTs, "ts"));
+    lines.push("");
+    lines.push(`### Guardrail middleware (Python)`);
+    lines.push(fence(r.patch.middlewarePy, "python"));
+    lines.push("");
+  }
+
+  lines.push(`## Agent usage`);
+  lines.push(`| Agent | Calls | Prompt tok | Completion tok | Retries | Avg latency | Cost |`);
+  lines.push(`|---|---|---|---|---|---|---|`);
+  for (const [agent, u] of Object.entries(r.usage)) {
+    if (!u) continue;
+    lines.push(
+      `| ${agent} | ${u.calls} | ${u.promptTokens} | ${u.completionTokens} | ${u.retries} | ${u.calls ? Math.round(u.totalLatencyMs / u.calls) : 0} ms | $${u.costUsd.toFixed(4)} |`,
+    );
+  }
+  lines.push("");
+  lines.push(`_Generated by GuardRail Live._`);
+  return lines.join("\n");
+}
