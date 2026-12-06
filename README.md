@@ -76,7 +76,8 @@ The generated snippets embed exactly the rules the verification run enforced.
 
 ```
 app/
-  page.tsx                    Command Center
+  page.tsx                    Landing page
+  console/page.tsx            Command Center
   api/audit/route.ts          SSE streaming endpoint (POST)
   api/mock-target/route.ts    Built-in vulnerable / patched FinTech agent (REST)
   api/health/route.ts         LLM configuration status
@@ -102,7 +103,7 @@ cp .env.example .env.local      # then set LLM_API_KEY (and LLM_BASE_URL / LLM_M
 npm run dev                     # http://localhost:3000
 ```
 
-Click **Load Demo Target (FinTech Bot)**, then **Launch Red-Team Swarm**.
+Open the console at http://localhost:3000/console (or click **Launch red-team swarm** on the landing page), then click **Load Demo Target (FinTech Bot)** and **Launch Red-Team Swarm**.
 
 ### Provider examples
 
