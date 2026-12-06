@@ -60,16 +60,26 @@ function Nav() {
 function Hero() {
   return (
     <section className="grain relative flex min-h-[100svh] flex-col items-center overflow-hidden">
-      {/* Photograph (public/landing/hero.webp) over a gradient fallback */}
+      {/* Looping video (public/landing/hero.mp4); the still photo is its poster and the fallback */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_100%,#1a1418_0%,#0b0a0c_45%,#000_75%)]" />
       {/* The meadow sits in the lower part of the hero so the headline reads against black sky */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[74%]">
         <Image src="/landing/hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-top" />
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-top motion-reduce:hidden"
+          src="/landing/hero.mp4"
+          poster="/landing/hero.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          preload="auto"
+        />
         <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-black via-black/60 to-transparent" />
-        {/* Scanner sweep through the stems */}
-        <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[62%] overflow-hidden">
-          <div className="scanline absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff3b47]/70 to-transparent shadow-[0_0_14px_1px_rgba(255,59,71,0.35)]" />
-        </div>
+        {/* Corner vignette: covers the generator watermark (bottom-right of the clip) at every aspect ratio */}
+        {/* (On narrow screens object-cover already crops that corner away.) */}
+        <div className="absolute inset-0 hidden bg-[radial-gradient(26%_34%_at_97%_94%,#000_48%,rgba(0,0,0,0.75)_68%,transparent_100%)] md:block" />
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
 
