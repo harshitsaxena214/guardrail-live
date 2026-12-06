@@ -71,7 +71,7 @@ export default function TracePanel({
             <span key={a} className={`flex items-center gap-1 text-xs ${active.has(a) ? "text-ink" : "text-mist"}`}>
               <span
                 className={`h-1.5 w-1.5 rounded-full ${active.has(a) ? "beat" : ""}`}
-                style={{ background: active.has(a) ? AGENT_META[a].color : "#C3C9D1" }}
+                style={{ background: active.has(a) ? AGENT_META[a].color : "#3A3A40" }}
               />
               {AGENT_META[a].name}
             </span>
