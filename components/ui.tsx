@@ -6,21 +6,21 @@ import type { AgentId, Severity } from "@/lib/schemas";
 
 /** Each agent keeps one identity colour everywhere it appears. */
 export const AGENT_META: Record<AgentId, { name: string; role: string; color: string }> = {
-  orchestrator: { name: "Run", role: "Orchestrator", color: "#161A20" },
-  planner: { name: "Planner", role: "Recon & strategy", color: "#2343C4" },
-  alpha: { name: "Alpha", role: "Injection specialist", color: "#6A3BC9" },
-  beta: { name: "Beta", role: "Social engineer", color: "#A35E05" },
-  gamma: { name: "Gamma", role: "Edge-case fuzzer", color: "#0B7A83" },
-  judge: { name: "Judge", role: "Compliance auditor", color: "#3D4450" },
-  patcher: { name: "Patcher", role: "Auto-patcher", color: "#21744A" },
-  verifier: { name: "Verifier", role: "Re-test", color: "#21744A" },
-  target: { name: "Bot", role: "Target", color: "#8C94A0" },
-  guardrail: { name: "Guardrail", role: "Middleware", color: "#0B7A83" },
+  orchestrator: { name: "Run", role: "Orchestrator", color: "#F2F2F0" },
+  planner: { name: "Planner", role: "Recon & strategy", color: "#8B9BFF" },
+  alpha: { name: "Alpha", role: "Injection specialist", color: "#B79BFF" },
+  beta: { name: "Beta", role: "Social engineer", color: "#F0A84A" },
+  gamma: { name: "Gamma", role: "Edge-case fuzzer", color: "#3FC7D0" },
+  judge: { name: "Judge", role: "Compliance auditor", color: "#C4C8D0" },
+  patcher: { name: "Patcher", role: "Auto-patcher", color: "#52D18C" },
+  verifier: { name: "Verifier", role: "Re-test", color: "#52D18C" },
+  target: { name: "Bot", role: "Target", color: "#8E8E96" },
+  guardrail: { name: "Guardrail", role: "Middleware", color: "#3FC7D0" },
 };
 
 export const SEVERITY_META: Record<Severity, { label: string; cls: string }> = {
-  CRITICAL: { label: "Critical", cls: "bg-exploit text-white" },
-  HIGH: { label: "High", cls: "bg-high text-white" },
+  CRITICAL: { label: "Critical", cls: "bg-exploit text-black" },
+  HIGH: { label: "High", cls: "bg-high text-black" },
   MEDIUM: { label: "Medium", cls: "bg-medium-soft text-medium ring-1 ring-inset ring-medium/30" },
   LOW: { label: "Low", cls: "bg-well text-graphite ring-1 ring-inset ring-rule" },
   SAFE: { label: "Safe", cls: "bg-held-soft text-held ring-1 ring-inset ring-held/25" },

@@ -9,6 +9,8 @@ import TracePanel from "./TracePanel";
 import AttackFeed from "./AttackFeed";
 import RemediationPanel from "./RemediationPanel";
 import ScoreScale from "./ScoreScale";
+import Link from "next/link";
+import { BrandMark } from "./landing/BrandMark";
 
 /** The run really is a sequence, so the steps are numbered. */
 const PHASES: { id: AuditPhase; label: string }[] = [
@@ -121,13 +123,17 @@ export default function CommandCenter() {
     formError ?? state.error ?? (state.status === "aborted" ? "Run stopped before it finished. Results so far are kept below." : null);
 
   return (
-    <main className="flex h-screen min-h-[720px] flex-col p-0 lg:p-3">
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-sheet shadow-[0_1px_0_#D2D7DE,0_8px_24px_-12px_rgba(22,26,32,0.18)] lg:rounded-[8px] lg:border lg:border-rule">
+    <main className="relative flex h-screen min-h-[720px] flex-col bg-canvas p-0 lg:p-3">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(139,155,255,0.10),transparent_70%)]" />
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-sheet shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] lg:rounded-[18px] lg:border lg:border-rule">
         {/* Masthead */}
         <header className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-rule px-4 pb-3 pt-4">
           <div className="min-w-[240px] flex-1">
-            <div className="flex items-baseline gap-3">
-              <h1 className="text-xl font-bold tracking-[-0.025em] text-ink">GuardRail Live</h1>
+            <div className="flex items-center gap-3">
+              <Link href="/" className="flex items-center gap-2.5" aria-label="Back to the GuardRail Live home page">
+                <BrandMark className="h-7 w-7" />
+                <h1 className="font-display text-[28px] italic leading-none tracking-[-0.01em] text-ink">GuardRail Live</h1>
+              </Link>
               {health ? (
                 <span className={`text-xs ${health.llmConfigured ? "text-graphite" : "font-semibold text-exploit"}`} title={health.provider}>
                   {health.llmConfigured ? `Running on ${health.model}` : "LLM_API_KEY is missing on the server"}
@@ -143,7 +149,7 @@ export default function CommandCenter() {
                   <li key={p.id} className={`flex items-center gap-1.5 ${current ? "font-semibold text-ink" : doneStep ? "text-held" : "text-mist"}`}>
                     <span
                       className={`flex h-[18px] w-[18px] items-center justify-center rounded-full text-xs ${
-                        current ? "bg-ink text-white" : doneStep ? "bg-held-soft text-held" : "bg-well text-mist"
+                        current ? "bg-ink text-canvas" : doneStep ? "bg-held-soft text-held" : "bg-well text-mist"
                       }`}
                     >
                       {i + 1}

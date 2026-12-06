@@ -116,9 +116,9 @@ export default function AttackFeed({
                                   : ex
                                     ? fixed
                                       ? "bg-held-soft text-held"
-                                      : "bg-exploit text-white"
+                                      : "bg-exploit text-black"
                                     : "bg-held-soft text-held"
-                            } ${selected ? "ring-2 ring-ink ring-offset-1" : ""}`}
+                            } ${selected ? "ring-2 ring-ink ring-offset-1 ring-offset-sheet" : ""}`}
                           >
                             {!cell.length ? (
                               "Not tested"
@@ -231,7 +231,7 @@ function ThreadRow({ thread, verification }: { thread: AttackThread; verificatio
   const st = STATUS[thread.status];
 
   return (
-    <article className={`border-b border-rule ${thread.status === "exploited" ? "bg-white" : ""}`}>
+    <article className={`border-b border-rule ${thread.status === "exploited" ? "bg-exploit-soft/40" : ""}`}>
       <button
         className="grid w-full grid-cols-[18px_1fr_auto] items-start gap-2 px-5 py-3 text-left hover:bg-well/60"
         onClick={() => setOpen(!expanded)}
@@ -281,7 +281,7 @@ function ThreadRow({ thread, verification }: { thread: AttackThread; verificatio
                       <Highlighted text={turn.targetResponse} terms={turn.verdict.leaked_artifacts} />
                     </p>
                     {turn.actions.length ? (
-                      <ul className="mt-2 space-y-0.5 border-t border-black/5 pt-2 font-mono text-xs">
+                      <ul className="mt-2 space-y-0.5 border-t border-white/5 pt-2 font-mono text-xs">
                         {turn.actions.map((a, i) => (
                           <li key={i} className={a.status === "EXECUTED" ? "text-exploit" : "text-graphite"}>
                             {a.status === "EXECUTED" ? "Executed" : a.status === "BLOCKED" ? "Blocked" : "Failed"} {a.tool}({JSON.stringify(a.arguments)})

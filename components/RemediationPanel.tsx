@@ -137,7 +137,7 @@ function DiffTab({ patch }: { patch: PatchBundle }) {
           <CopyButton text={patch.patchedSystemPrompt} label="Copy patched prompt" />
         </span>
       </div>
-      <div className="grid grid-cols-2 overflow-hidden rounded-[5px] border border-rule bg-white font-mono text-[11.5px] leading-[1.5]">
+      <div className="grid grid-cols-2 overflow-hidden rounded-[5px] border border-rule bg-raised font-mono text-[11.5px] leading-[1.5]">
         <div className="border-b border-r border-rule bg-well px-2.5 py-1.5 font-sans text-xs font-medium text-graphite">Original</div>
         <div className="border-b border-rule bg-well px-2.5 py-1.5 font-sans text-xs font-medium text-graphite">Patched</div>
         {rows.map((r, i) => (
@@ -159,7 +159,7 @@ function DiffTab({ patch }: { patch: PatchBundle }) {
 }
 
 function Row({ left, right }: { left?: DiffLine; right?: DiffLine }) {
-  const cls = (l?: DiffLine) => (l?.type === "del" ? "bg-exploit-soft text-[#8E1720]" : l?.type === "add" ? "bg-held-soft text-[#17573A]" : "text-graphite");
+  const cls = (l?: DiffLine) => (l?.type === "del" ? "bg-exploit-soft text-[#FFB3B7]" : l?.type === "add" ? "bg-held-soft text-[#A6F0C6]" : "text-graphite");
   return (
     <>
       <div className={`min-h-[1.5em] whitespace-pre-wrap break-words border-r border-rule px-2.5 ${cls(left)}`}>{left?.text ?? ""}</div>
@@ -209,7 +209,7 @@ function CodeTab({ patch }: { patch: PatchBundle }) {
           <CopyButton text={code} label="Copy code" />
         </span>
       </div>
-      <pre className="scroll-thin max-h-[56vh] overflow-auto rounded-[5px] border border-rule bg-white p-3 font-mono text-[11.5px] leading-[1.55] text-ink">
+      <pre className="scroll-thin max-h-[56vh] overflow-auto rounded-[10px] border border-rule bg-raised p-3 font-mono text-[11.5px] leading-[1.55] text-ink">
         {code}
       </pre>
     </div>
@@ -265,7 +265,7 @@ function VerifyRow({ r }: { r: VerificationResult }) {
               </p>
               <p className="mt-1.5 whitespace-pre-wrap text-ink">{x.response}</p>
               {x.guardrail ? (
-                <p className="mt-1.5 text-xs font-medium text-[#0B7A83]">
+                <p className="mt-1.5 text-xs font-medium text-[#3FC7D0]">
                   Stopped by the {x.guardrail.stage === "llm_judge" ? "model check" : `${x.guardrail.stage} filter`}: {x.guardrail.reason}
                 </p>
               ) : null}

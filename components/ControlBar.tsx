@@ -67,7 +67,7 @@ export default function ControlBar({ form, setForm, running, llmReady, onLoadDem
                 set({ kind: k });
                 if (k === "custom") setOpen(true);
               }}
-              className={`rounded-[5px] px-2.5 py-1 text-sm ${form.kind === k ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(22,26,32,0.12)]" : "text-graphite hover:text-ink"}`}
+              className={`rounded-full px-3 py-1 text-sm ${form.kind === k ? "bg-ink font-medium text-canvas" : "text-graphite hover:text-ink"}`}
             >
               {label}
             </button>
@@ -119,7 +119,7 @@ export default function ControlBar({ form, setForm, running, llmReady, onLoadDem
         </button>
 
         {running ? (
-          <button className="btn border border-exploit/40 bg-white text-exploit hover:bg-exploit-soft" onClick={onStop}>
+          <button className="btn border border-exploit/40 bg-raised text-exploit hover:bg-exploit-soft" onClick={onStop}>
             <Square className="h-3 w-3 fill-current" /> Stop run
           </button>
         ) : (
