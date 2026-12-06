@@ -63,7 +63,7 @@ export default function TracePanel({
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-sheet">
-      <header className="px-4 pb-2 pt-3">
+      <header className="px-5 pb-4 pt-5">
         <h2 className="pane-title">Run log</h2>
         <p className="text-sm text-graphite">Every agent step, model call and recovery, as it happens.</p>
         <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">

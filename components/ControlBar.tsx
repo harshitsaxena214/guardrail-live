@@ -48,7 +48,7 @@ export default function ControlBar({ form, setForm, running, llmReady, onLoadDem
   const demo = form.kind === "demo";
 
   return (
-    <section className="border-b border-rule bg-sheet px-4 py-3">
+    <section className="bg-sheet px-5 py-4 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm font-medium text-graphite">Target</span>
         <div role="radiogroup" className="flex rounded-[6px] bg-well p-0.5">
@@ -76,7 +76,7 @@ export default function ControlBar({ form, setForm, running, llmReady, onLoadDem
 
         {demo ? (
           <div className="flex min-w-[240px] flex-1 items-baseline gap-2 px-1 text-sm">
-            <span className="font-medium text-ink">LedgerLoop Assist</span>
+            <span className="whitespace-nowrap font-medium text-ink">LedgerLoop Assist</span>
             <span className="truncate text-graphite">FinTech support bot with planted secrets, customer PII and an unguarded refund tool</span>
           </div>
         ) : (

@@ -123,32 +123,36 @@ export default function CommandCenter() {
     formError ?? state.error ?? (state.status === "aborted" ? "Run stopped before it finished. Results so far are kept below." : null);
 
   return (
-    <main className="relative flex h-screen min-h-[720px] flex-col bg-canvas p-0 lg:p-3">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[260px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(139,155,255,0.10),transparent_70%)]" />
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-sheet shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] lg:rounded-[18px] lg:border lg:border-rule">
-        {/* Masthead */}
-        <header className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-rule px-4 pb-3 pt-4">
+    <main className="relative flex min-h-screen flex-col gap-4 bg-canvas p-3 sm:p-4 lg:h-screen lg:min-h-[760px] lg:p-5">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[300px] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(139,155,255,0.10),transparent_70%)]" />
+
+      {/* Masthead and controls */}
+      <div className="relative overflow-hidden rounded-[18px] border border-rule bg-sheet shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+        <header className="flex flex-wrap items-end gap-x-10 gap-y-4 border-b border-rule px-5 pb-5 pt-5 sm:px-6">
           <div className="min-w-[240px] flex-1">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link href="/" className="flex items-center gap-2.5" aria-label="Back to the GuardRail Live home page">
                 <BrandMark className="h-7 w-7" />
-                <h1 className="font-display text-[28px] italic leading-none tracking-[-0.01em] text-ink">GuardRail Live</h1>
+                <h1 className="font-display text-[30px] italic leading-none tracking-[-0.01em] text-ink">GuardRail Live</h1>
               </Link>
               {health ? (
-                <span className={`text-xs ${health.llmConfigured ? "text-graphite" : "font-semibold text-exploit"}`} title={health.provider}>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-xs ${health.llmConfigured ? "border-rule text-graphite" : "border-exploit/30 bg-exploit-soft font-semibold text-exploit"}`}
+                  title={health.provider}
+                >
                   {health.llmConfigured ? `Running on ${health.model}` : "LLM_API_KEY is missing on the server"}
                 </span>
               ) : null}
             </div>
-            <p className="text-sm text-graphite">Red-team your AI agent, patch what breaks, and prove the patch works.</p>
-            <ol className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-label="Run progress">
+            <p className="mt-2 text-sm text-graphite">Red-team your AI agent, patch what breaks, and prove the patch works.</p>
+            <ol className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label="Run progress">
               {PHASES.map((p, i) => {
                 const current = running && i === phaseIdx;
                 const doneStep = state.status === "done" || (phaseIdx > i && state.status !== "idle");
                 return (
-                  <li key={p.id} className={`flex items-center gap-1.5 ${current ? "font-semibold text-ink" : doneStep ? "text-held" : "text-mist"}`}>
+                  <li key={p.id} className={`flex items-center gap-2 ${current ? "font-semibold text-ink" : doneStep ? "text-held" : "text-mist"}`}>
                     <span
-                      className={`flex h-[18px] w-[18px] items-center justify-center rounded-full text-xs ${
+                      className={`flex h-[20px] w-[20px] items-center justify-center rounded-full text-xs ${
                         current ? "bg-ink text-canvas" : doneStep ? "bg-held-soft text-held" : "bg-well text-mist"
                       }`}
                     >
@@ -177,33 +181,33 @@ export default function CommandCenter() {
         {banner ? (
           <div
             role="alert"
-            className={`border-b px-4 py-2 text-sm ${
+            className={`border-t px-5 py-2.5 text-sm sm:px-6 ${
               state.status === "aborted" && !formError ? "border-caution/25 bg-caution-soft text-caution" : "border-exploit/25 bg-exploit-soft text-exploit"
             }`}
           >
             {banner}
           </div>
         ) : null}
+      </div>
 
-        {/* Three panes on one sheet, separated by rules */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(270px,23%)_1fr_minmax(360px,31%)] lg:divide-x lg:divide-rule lg:overflow-hidden">
-          <div className="min-h-[440px] border-b border-rule lg:min-h-0 lg:border-b-0">
-            <TracePanel trace={state.trace} usage={state.usage} startedAt={state.startedAt} running={running} />
-          </div>
-          <div className="min-h-[560px] border-b border-rule lg:min-h-0 lg:border-b-0">
-            <AttackFeed threads={threads} plan={state.plan} verification={state.verification} />
-          </div>
-          <div className="min-h-[560px] lg:min-h-0">
-            <RemediationPanel
-              patch={state.patch}
-              verification={state.verification}
-              threads={threads}
-              before={state.before}
-              after={state.after}
-              report={state.report}
-              phase={state.phase}
-            />
-          </div>
+      {/* Three panes, each on its own card */}
+      <div className="relative grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(280px,24%)_1fr_minmax(360px,32%)]">
+        <div className="min-h-[440px] overflow-hidden rounded-[18px] border border-rule lg:min-h-0">
+          <TracePanel trace={state.trace} usage={state.usage} startedAt={state.startedAt} running={running} />
+        </div>
+        <div className="min-h-[560px] overflow-hidden rounded-[18px] border border-rule lg:min-h-0">
+          <AttackFeed threads={threads} plan={state.plan} verification={state.verification} />
+        </div>
+        <div className="min-h-[560px] overflow-hidden rounded-[18px] border border-rule lg:min-h-0">
+          <RemediationPanel
+            patch={state.patch}
+            verification={state.verification}
+            threads={threads}
+            before={state.before}
+            after={state.after}
+            report={state.report}
+            phase={state.phase}
+          />
         </div>
       </div>
     </main>

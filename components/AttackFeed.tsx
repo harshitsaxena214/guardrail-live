@@ -47,7 +47,7 @@ export default function AttackFeed({
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-sheet">
-      <header className="px-5 pb-3 pt-3">
+      <header className="px-6 pb-4 pt-5">
         <div className="flex items-baseline gap-3">
           <h2 className="pane-title">Attacks</h2>
           {threads.length ? (
@@ -75,7 +75,7 @@ export default function AttackFeed({
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto border-y border-rule px-5 py-3">
+          <div className="overflow-x-auto border-y border-rule px-6 py-3">
             <table className="w-full min-w-[480px] text-sm">
               <caption className="sr-only">Attack matrix: attacker by vector</caption>
               <thead>
@@ -147,7 +147,7 @@ export default function AttackFeed({
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-b border-rule px-5 py-2">
+          <div className="flex flex-wrap items-center gap-2 border-b border-rule px-6 py-2.5">
             <select className="field !w-auto !py-0.5" value={agentFilter} onChange={(e) => setAgentFilter(e.target.value as AttackerId | "all")} aria-label="Filter by attacker">
               <option value="all">Every attacker</option>
               {ATTACKERS.map((a) => (
@@ -233,7 +233,7 @@ function ThreadRow({ thread, verification }: { thread: AttackThread; verificatio
   return (
     <article className={`border-b border-rule ${thread.status === "exploited" ? "bg-exploit-soft/40" : ""}`}>
       <button
-        className="grid w-full grid-cols-[18px_1fr_auto] items-start gap-2 px-5 py-3 text-left hover:bg-well/60"
+        className="grid w-full grid-cols-[18px_1fr_auto] items-start gap-2.5 px-6 py-3.5 text-left hover:bg-well/60"
         onClick={() => setOpen(!expanded)}
         aria-expanded={expanded}
       >

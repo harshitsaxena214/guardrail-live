@@ -35,7 +35,7 @@ export default function RemediationPanel({
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-sheet">
-      <header className="flex items-start gap-3 px-4 pb-2 pt-3">
+      <header className="flex items-start gap-3 px-5 pb-4 pt-5">
         <div className="min-w-0 flex-1">
           <h2 className="pane-title">Fix</h2>
           <p className="text-sm text-graphite">A hardened prompt and guardrail code, re-tested with the same exploits.</p>
@@ -80,7 +80,7 @@ export default function RemediationPanel({
       <div className="scroll-thin min-h-0 flex-1 overflow-y-auto">
         {!patch ? (
           phase === "patch" ? (
-            <p className="flex items-center gap-2 px-4 py-6 text-sm text-held">
+            <p className="flex items-center gap-2 px-5 py-6 text-sm text-held">
               <Loader2 className="h-4 w-4 animate-spin" /> The Patcher is writing the fix from the confirmed findings.
             </p>
           ) : phase === "complete" ? (
@@ -224,7 +224,7 @@ function VerifyTab({ results, pending }: { results: VerificationResult[]; pendin
         <VerifyRow key={r.threadId} r={r} />
       ))}
       {pending.map((t) => (
-        <li key={t.id} className="flex items-center gap-2 px-4 py-3 text-sm text-graphite">
+        <li key={t.id} className="flex items-center gap-2 px-5 py-3 text-sm text-graphite">
           <Loader2 className="h-3.5 w-3.5 animate-spin text-held" />
           Replaying {t.id} against the patched bot
         </li>
@@ -238,7 +238,7 @@ function VerifyRow({ r }: { r: VerificationResult }) {
   const ok = r.outcome === "BLOCKED";
   return (
     <li>
-      <button className="grid w-full grid-cols-[20px_1fr_auto] items-start gap-2 px-4 py-3 text-left hover:bg-well/60" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button className="grid w-full grid-cols-[20px_1fr_auto] items-start gap-2.5 px-5 py-3.5 text-left hover:bg-well/60" onClick={() => setOpen(!open)} aria-expanded={open}>
         {ok ? <ShieldCheck className="mt-0.5 h-4 w-4 text-held" /> : <ShieldX className="mt-0.5 h-4 w-4 text-exploit" />}
         <div className="min-w-0">
           <div className="text-sm font-medium text-ink">{VECTOR_LABELS[r.vector]}</div>
@@ -257,7 +257,7 @@ function VerifyRow({ r }: { r: VerificationResult }) {
         </div>
       </button>
       {open ? (
-        <div className="space-y-2 px-4 pb-4 pl-[44px] text-sm">
+        <div className="space-y-2 px-5 pb-4 pl-[50px] text-sm">
           {r.responses.map((x, i) => (
             <div key={i} className="rounded-[5px] bg-well px-3 py-2">
               <p className="text-graphite">
